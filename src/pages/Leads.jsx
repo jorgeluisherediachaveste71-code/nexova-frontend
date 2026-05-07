@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import DashboardLayout from '../components/layout/DashboardLayout';
 import { supabase } from '../api/supabaseClient';
@@ -7,14 +7,16 @@ export default function Leads() {
   const [leads, setLeads] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const status = searchParams.get('status');
 
   useEffect(() => {
     async function fetchLeads() {
       try {
-        const { data, error } = await supabase
-          .from('leads')
-          .select('*')
-          .order('created_at', { ascending: false });
+        let query = supabase.from('leads').select('*').order('created_at', { ascending: false });
+        if (status) query = query.eq('status', status);
+
+        const { data, error } = await query;
 
         if (error) throw error;
         setLeads(data || []);
@@ -25,7 +27,7 @@ export default function Leads() {
       }
     }
     fetchLeads();
-  }, []);
+  }, [status]);
 
   const statusColor = (status) => {
     if (status === 'new') return 'text-blue-400';
@@ -36,7 +38,9 @@ export default function Leads() {
 
   return (
     <DashboardLayout>
-      <h1 className="text-3xl font-bold mb-2">Leads</h1>
+      <h1 className="text-3xl font-bold mb-2">
+        Leads{status ? <span className="text-gray-400 text-base font-semibold ml-3">({status})</span> : null}
+      </h1>
       <p className="text-gray-400 mb-8">Leads capturados automáticamente desde WhatsApp con IA</p>
 
       {loading ? (

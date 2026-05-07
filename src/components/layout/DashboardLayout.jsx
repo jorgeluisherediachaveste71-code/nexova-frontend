@@ -14,6 +14,8 @@ export default function DashboardLayout({ children }) {
             <button onClick={() => navigate('/')} className="block w-full text-left hover:text-white transition">Dashboard</button>
             <button onClick={() => navigate('/leads')} className="block w-full text-left hover:text-white transition">Leads</button>
             <button onClick={() => navigate('/crm')} className="block w-full text-left hover:text-white transition">Conversaciones</button>
+            <button onClick={() => navigate('/asesores')} className="block w-full text-left hover:text-white transition">Asesores</button>
+            <button onClick={() => navigate('/mapa')} className="block w-full text-left hover:text-white transition">Mapa</button>
           </nav>
         </div>
         <div className="text-xs text-gray-500">v1.0 — AI CRM</div>
